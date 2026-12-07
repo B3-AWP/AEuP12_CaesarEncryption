@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Caesar-Verschlüsselung</title>
     <link rel="stylesheet" href="style.css">
-    
 </head>
 <body>
 
@@ -23,39 +22,32 @@
                     <label for="ciphertext">Geheimtext (Eingabe zum Entschlüsseln)</label>
                     <textarea id="ciphertext" rows="7" placeholder="Hier den Geheimtext eingeben..."></textarea>
                 </div>
+                <div id="hint" class="hint" hidden>
+                    Hinweis: Verschlüsselt werden nur die Buchstaben A bis Z. Umlaute, ß, Ziffern und Satzzeichen bleiben unverändert stehen.
+                </div>
             </div>
 
             <div class="controls">
                 <h2>Steuerung</h2>
                 <div class="slider-container">
-                    <label for="shift">Verschiebung: <span id="shift-value">3</span></label>
+                    <label for="shift">Verschiebung (Schlüssel): <span id="shift-value">3</span></label>
                     <input type="range" id="shift" min="0" max="25" value="3">
                 </div>
 
                 <div class="wheel-container">
-                    <svg id="cipher-wheel" viewBox="0 0 200 200">
-                        <defs>
-                            <path id="outer-path" d="M 100, 100 m -85, 0 a 85,85 0 1,1 170,0 a 85,85 0 1,1 -170,0" fill="none"/>
-                            <path id="inner-path" d="M 100, 100 m -60, 0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0" fill="none"/>
-                        </defs>
-
+                    <svg id="cipher-wheel" viewBox="0 0 200 200" role="img" aria-label="Chiffrierscheibe: außen Klartext, innen Geheimtext">
                         <g id="outer-wheel">
-                            <circle cx="100" cy="100" r="95" class="wheel-bg-outer"/>
-                            <text class="wheel-text-outer outer-text">
-                                <textPath href="#outer-path">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</textPath>
-                            </text>
+                            <circle cx="100" cy="100" r="97" class="wheel-bg-outer"/>
                         </g>
-
                         <g id="inner-wheel">
-                            <circle cx="100" cy="100" r="70" class="wheel-bg-inner"/>
-                            <text class="wheel-text-inner inner-text">
-                                <textPath href="#inner-path">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</textPath>
-                            </text>
+                            <circle cx="100" cy="100" r="72" class="wheel-bg-inner"/>
                         </g>
-                        
+                        <!-- Markierung oben: Beispielpaar zum Ablesen -->
+                        <rect x="89" y="2" width="22" height="50" rx="6" class="wheel-marker"/>
                         <circle cx="100" cy="100" r="8" class="wheel-center"/>
                     </svg>
                 </div>
+                <p class="legend">Außen: Klartext, innen: Geheimtext.<br>Oben markiert: <span id="pair">A wird zu D</span></p>
             </div>
         </div>
     </div>

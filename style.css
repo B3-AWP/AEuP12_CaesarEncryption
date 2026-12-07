@@ -107,7 +107,7 @@
         #shift-value {
             display: inline-block;
             padding: 4px 8px;
-            background-color: #007bff;
+            background-color: #0056b3;
             color: white;
             border-radius: 4px;
             font-weight: bold;
@@ -129,8 +129,8 @@
         }
 
         #cipher-wheel {
-            width: 200px;
-            height: 200px;
+            width: 240px;
+            height: 240px;
         }
 
         .wheel-bg-outer {
@@ -151,30 +151,54 @@
             stroke-width: 2;
         }
 
-        .wheel-text-inner {
+        .wheel-text-inner,
+        .wheel-text-outer {
             font-family: 'Courier New', Courier, monospace;
-            font-size: 12px;
             font-weight: bold;
             fill: #343a40;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+
+        .wheel-text-inner {
+            font-size: 13px;
         }
 
         .wheel-text-outer {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 16px;
-            font-weight: bold;
-            fill: #343a40;
+            font-size: 15px;
         }
 
-        /* === KORRIGIERTE WERTE HIER === */
-        .outer-text {
-            letter-spacing: 0.7px; /* Wert angepasst, damit alle Buchstaben passen */
-        }
-
-        .inner-text {
-            letter-spacing: 0px; /* Wert angepasst, damit alle Buchstaben passen */
+        .wheel-marker {
+            fill: rgba(0, 86, 179, 0.12);
+            stroke: #0056b3;
+            stroke-width: 1.5;
         }
 
         #inner-wheel {
-            transform-origin: center;
+            transform-origin: 100px 100px;
             transition: transform 0.3s ease-out;
+        }
+
+        .legend {
+            margin: 10px 0 0;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        #pair {
+            font-weight: bold;
+            color: #0056b3;
+        }
+
+        .hint {
+            color: #b30000;
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .hint[hidden] {
+            display: none;
         }
